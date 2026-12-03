@@ -408,5 +408,12 @@ window.PB_I18N_EN = {
   'Ab einem Stichtag': 'From a cut-off date', 'Greift erst ab einem Datum – z. B. für angekündigte Regeln. <code>utcNow()</code> liefert die aktuelle Zeit.': 'Applies only from a date on – e.g. for announced rules. <code>utcNow()</code> returns the current time.',
 
   // ---------- Rollen ----------
-  'Contributor': 'Contributor', 'Tag Contributor': 'Tag Contributor'
+  'Contributor': 'Contributor', 'Tag Contributor': 'Tag Contributor',
+
+  // ---------- Über ----------
+  'Über diese App': 'About this app', 'Über Azure Policy Builder': 'About Azure Policy Builder',
+  'Policy Definitions und Initiativen per Klick bauen – mit Katalog der Microsoft-Built-ins.': 'Build policy definitions and initiatives with a few clicks – including a catalog of Microsoft built-ins.',
+  'MIT-Lizenz': 'MIT license', 'Fragen, Feedback oder Ideen? Schreib mir gern auf': 'Questions, feedback or ideas? Feel free to reach out on',
+  'Quellcode und Fehlermeldungen': 'Source code and issue reports',
+  'Katalogdaten: Azure/azure-policy (Microsoft, MIT-Lizenz). Kein offizielles Microsoft-Produkt. Erzeugte Policies vor dem produktiven Einsatz mit dem Effekt „Audit“ testen.': 'Catalog data: Azure/azure-policy (Microsoft, MIT license). Not an official Microsoft product. Test generated policies with the "Audit" effect before using them in production.'
 };

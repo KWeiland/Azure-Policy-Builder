@@ -29,16 +29,9 @@ UI in German and English (switch top right). Deutsche Anleitung: [README.de.md](
 
 > Generated policies do not replace a review. Test every policy with the `Audit` effect before you use `Deny` or `DeployIfNotExists`.
 
-## Desktop app (offline)
+## Run locally (development)
 
-For environments without internet access there is a Windows app (installer and portable EXE) on the
-[Releases](https://github.com/KWeiland/Azure-Policy-Builder/releases) page. The EXE files are not code-signed:
-Windows SmartScreen shows a warning on first start – choose **More info → Run anyway**.
-Build instructions: [desktop/README.md](desktop/README.md).
-
-## Run locally
-
-Requires Python 3 (a local web server is needed because browsers block some scripts on `file://`).
+Not needed to use the app – just open the link above. For development, Python 3 is required (a local web server is needed because browsers block some scripts on `file://`).
 
 ```powershell
 python tools/serve.py 8765
@@ -71,12 +64,16 @@ Topics and classification rules: `js/topics.js`.
 | `js/catalog.js`, `js/topics.js`, `data/` | Built-in catalog and topic classification |
 | `js/explain.js` | Plain-language explanations |
 | `js/i18n.js`, `js/i18n-en.js` | German/English (source texts are German; `PB_I18N_MISSING` in the console lists untranslated texts) |
-| `desktop/` | Electron wrapper for the Windows app |
 | `tools/` | Catalog build script, local dev server |
+
+## Author and contact
+
+Created by **Kim Weiland**. Questions, feedback or ideas? Reach out on [LinkedIn](https://www.linkedin.com/in/kim-weiland)
+or open an [issue](https://github.com/KWeiland/Azure-Policy-Builder/issues).
 
 ## License
 
-[MIT](LICENSE). Third-party notices (Azure Policy built-in definitions – MIT, icons based on Lucide – ISC, Electron – MIT):
+Copyright (c) 2026 Kim Weiland. Licensed under [MIT](LICENSE). Third-party notices (Azure Policy built-in definitions – MIT, icons based on Lucide – ISC):
 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 Not affiliated with or endorsed by Microsoft. Azure is a trademark of Microsoft Corporation.

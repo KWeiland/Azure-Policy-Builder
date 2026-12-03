@@ -2,6 +2,7 @@
 (function () {
   const D = PB_DATA, G = PB_GEN;
   const $ = s => document.querySelector(s);
+  const PB_VERSION = '1.1.0';
   const el = (tag, attrs, ...kids) => {
     const e = document.createElement(tag);
     if (attrs) for (const [k, v] of Object.entries(attrs)) {
@@ -946,6 +947,16 @@
   $('#modal').addEventListener('pointerdown', ev => { if (ev.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModal(); });
   $('#btnWizard').onclick = () => PB_WIZ.open();
+  $('#btnAbout').onclick = () => {
+    const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+    openModal('Über Azure Policy Builder', el('div', { class: 'about' },
+      el('p', null, 'Policy Definitions und Initiativen per Klick bauen – mit Katalog der Microsoft-Built-ins.'),
+      el('p', { class: 'about-meta' }, 'Version ' + PB_VERSION + ' · © 2026 Kim Weiland · ', link('https://github.com/KWeiland/Azure-Policy-Builder/blob/main/LICENSE', 'MIT-Lizenz')),
+      el('p', null, 'Fragen, Feedback oder Ideen? Schreib mir gern auf ', link('https://www.linkedin.com/in/kim-weiland', 'LinkedIn'), '.'),
+      el('p', null, 'Quellcode und Fehlermeldungen: ', link('https://github.com/KWeiland/Azure-Policy-Builder', 'GitHub')),
+      el('p', { class: 'about-note' }, 'Katalogdaten: Azure/azure-policy (Microsoft, MIT-Lizenz). Kein offizielles Microsoft-Produkt. Erzeugte Policies vor dem produktiven Einsatz mit dem Effekt „Audit“ testen.')
+    ));
+  };
   $('#btnImport').onclick = () => PB_IMP.open();
   function importInitiative(ini) {
     initiative = ini; saveIni();

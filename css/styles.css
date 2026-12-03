@@ -401,3 +401,12 @@ button.primary:hover { filter: brightness(1.06); }
 .lang button { height: 26px; padding: 0 9px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
 .lang button.active { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
 .topbar .actions { margin-left: auto; }
+
+/* Über-Dialog */
+#btnAbout { margin-left: 8px; flex: none; }
+.actions.hidden + #btnAbout { margin-left: auto; }
+.about { max-width: 460px; line-height: 1.55; }
+.about p { margin: 0 0 10px; }
+.about a { color: var(--accent, #2563eb); }
+.about-meta { color: var(--muted); font-size: 13px; }
+.about-note { color: var(--muted); font-size: 12px; margin-top: 14px !important; }

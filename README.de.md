@@ -45,13 +45,9 @@ erzeugt die passenden `like`/`match`-Bedingungen.
 
 > Die erzeugten Policies ersetzen keine fachliche Prüfung. Jede Policy zuerst mit dem Effekt `Audit` testen.
 
-## Desktop-App (offline)
+## Lokal starten (Entwicklung)
 
-Windows-App (Installer und portable EXE) unter [Releases](https://github.com/KWeiland/Azure-Policy-Builder/releases).
-Die EXE-Dateien sind nicht signiert: SmartScreen warnt beim ersten Start → **Weitere Informationen → Trotzdem ausführen**.
-Bauen: [desktop/README.md](desktop/README.md).
-
-## Lokal starten
+Zum Benutzen nicht nötig – einfach den Link oben öffnen. Für die Entwicklung (Python 3):
 
 ```powershell
 python tools/serve.py 8765
@@ -67,9 +63,14 @@ git -C ..\azpol sparse-checkout set built-in-policies/policyDefinitions built-in
 node tools/build-catalog.js ..\azpol
 ```
 
+## Autor und Kontakt
+
+Erstellt von **Kim Weiland**. Fragen, Feedback oder Ideen? Schreib mir auf [LinkedIn](https://www.linkedin.com/in/kim-weiland)
+oder lege ein [Issue](https://github.com/KWeiland/Azure-Policy-Builder/issues) an.
+
 ## Hinweise
 
 - Alias-Vorschläge vor produktivem Einsatz prüfen: `Get-AzPolicyAlias -NamespaceMatch 'Microsoft.Storage'`
 - Neue Oberflächentexte übersetzen: in der App auf EN stellen und in der Browser-Konsole `PB_I18N_MISSING` ansehen;
   Übersetzungen in `js/i18n-en.js` ergänzen.
-- Lizenz: [MIT](LICENSE), Drittkomponenten: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+- Copyright (c) 2026 Kim Weiland, Lizenz: [MIT](LICENSE), Drittkomponenten: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

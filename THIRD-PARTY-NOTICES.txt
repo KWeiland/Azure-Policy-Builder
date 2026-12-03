@@ -1,7 +1,7 @@
 Azure Policy Builder – Hinweise zu Drittkomponenten
 ====================================================
 
-1) Azure Policy Built-in-Definitionen (Katalog, Ordner app/data)
+1) Azure Policy Built-in-Definitionen (Katalog, Ordner data)
    Quelle: https://github.com/Azure/azure-policy
    Copyright (c) Microsoft Corporation. Lizenz: MIT
 
@@ -29,9 +29,6 @@ Azure Policy Builder – Hinweise zu Drittkomponenten
    Permission to use, copy, modify, and/or distribute this software for any purpose
    with or without fee is hereby granted, provided that the above copyright notice
    and this permission notice appear in all copies.
-
-3) Electron (https://www.electronjs.org), Lizenz: MIT – inkl. Chromium und Node.js
-   (deren Lizenzen liegen der Installation als LICENSES.chromium.html bei).
 
 Hinweis: Die erzeugten Policies ersetzen keine fachliche Prüfung. Vor dem produktiven
 Einsatz jede Policy zuerst mit dem Effekt „Audit“ testen.
