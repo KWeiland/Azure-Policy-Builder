@@ -1,0 +1,60 @@
+{
+  "name": "azure-policy-builder",
+  "productName": "Azure Policy Builder",
+  "version": "1.1.0",
+  "description": "Point-and-click builder for Azure Policy definitions and initiatives.",
+  "main": "main.js",
+  "private": true,
+  "author": "Kim Weiland",
+  "homepage": "https://github.com/KWeiland/Azure-Policy-Builder",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node scripts/sync-app.js",
+    "start": "npm run sync && electron .",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "npm run sync && electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "local.azure-policy-builder",
+    "productName": "Azure Policy Builder",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "build/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Azure Policy Builder",
+      "artifactName": "AzurePolicyBuilder-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "AzurePolicyBuilder-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

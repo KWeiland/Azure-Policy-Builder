@@ -1,0 +1,10 @@
+# Desktop build output and dependencies (generated, too large for git)
+desktop/node_modules/
+desktop/dist/
+desktop/app/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.claude/

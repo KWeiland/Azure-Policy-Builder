@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Policy Builder</title>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.7 9 10 5.2-.3 9-5 9-10V6l-9-4Zm0 2.2 7 3.1V12c0 3.9-2.9 7.6-7 8-4.1-.4-7-4.1-7-8V7.3l7-3.1Zm-1 4.3v6.9l-2.3-2.3-1.4 1.4L12 19.2l4.7-4.7-1.4-1.4L13 15.4V8.5h-2Z"/></svg>
+      <span>Azure Policy Builder</span>
+    </div>
+    <nav class="modes" role="tablist">
+      <button class="mode" data-mode="catalog" role="tab" data-icon="search">Katalog</button>
+      <button class="mode active" data-mode="policy" role="tab" data-icon="puzzle">Policy bauen</button>
+      <button class="mode" data-mode="initiative" role="tab" data-icon="layers">Initiative <span class="badge" id="libCount">0</span></button>
+    </nav>
+    <div class="actions" id="policyActions">
+      <div class="grp">
+        <button id="btnWizard" class="primary" data-icon="wand" title="Typische Policy per Formular erzeugen">Assistent</button>
+        <button id="btnImport" data-icon="import" title="Vorhandene Policy Definition (JSON) einfügen – oder Strg+V auf der Fläche">Importieren</button>
+      </div>
+      <div class="grp">
+        <button id="btnNew" class="ghost" data-icon="file" title="Neue leere Policy">Neu</button>
+        <div class="dropdown">
+          <button id="btnTemplates" class="ghost" data-icon="book" title="Beispiel-Policies">Vorlagen</button>
+          <div class="menu" id="templateMenu"></div>
+        </div>
+        <button id="btnLayout" class="ghost" data-icon="layout" title="Kacheln automatisch anordnen">Anordnen</button>
+      </div>
+      <div class="grp">
+        <button id="btnExportProj" class="ghost icon-only" data-icon="save" title="Projekt als Datei speichern"></button>
+        <label class="btn ghost icon-only" data-icon="folder" title="Projektdatei laden"><input type="file" id="fileImport" accept=".json" hidden></label>
+        <button id="btnToLib" data-icon="library" title="Aktuelle Policy für Initiativen merken">In Bibliothek</button>
+      </div>
+    </div>
+    <div class="lang" id="langSwitch" role="group" aria-label="Sprache" data-noi18n>
+      <button data-l="de" title="Deutsch">DE</button><button data-l="en" title="English">EN</button>
+    </div>
+  </header>
+
+  <!-- ===================== KATALOG ===================== -->
+  <main id="catalogView" class="view cat hidden"></main>
+
+  <!-- ===================== POLICY-MODUS ===================== -->
+  <main id="policyView" class="view">
+    <aside class="palette">
+      <h3>Bausteine</h3>
+      <p class="hint">Klicken oder auf die Fläche ziehen. Dann den Ausgang einer Kachel mit einem passenden Eingang verbinden.</p>
+      <div class="pgroup">
+        <div class="ptitle">Ressourcen</div>
+        <div class="pitem t-resourceType" data-add="resourceType" draggable="true">Ressourcentyp</div>
+      </div>
+      <div class="pgroup">
+        <div class="ptitle">Bedingungen</div>
+        <div class="pitem t-condition" data-add="condition" draggable="true">Bedingung (Feld)</div>
+        <div class="pitem t-condition" data-add="tagCondition" draggable="true">Tag-Bedingung</div>
+        <div class="pitem t-condition" data-add="locationCondition" draggable="true">Standort-Bedingung</div>
+      </div>
+      <div class="pgroup">
+        <div class="ptitle">Logik</div>
+        <div class="pitem t-logic" data-add="allOf" draggable="true">UND (allOf)</div>
+        <div class="pitem t-logic" data-add="anyOf" draggable="true">ODER (anyOf)</div>
+        <div class="pitem t-logic" data-add="not" draggable="true">NICHT (not)</div>
+        <div class="pitem t-raw" data-add="raw" draggable="true" title="Beliebiger Ausdruck als JSON, z. B. count">JSON-Ausdruck</div>
+      </div>
+      <div class="pgroup">
+        <div class="ptitle">Effekte</div>
+        <div id="effectPalette"></div>
+      </div>
+      <div class="pgroup">
+        <div class="ptitle">Parameter</div>
+        <div class="pitem t-parameter" data-add="parameter" draggable="true">Parameter</div>
+      </div>
+    </aside>
+
+    <section class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-tools">
+        <button id="zoomOut" title="Verkleinern">−</button>
+        <span id="zoomLbl">100%</span>
+        <button id="zoomIn" title="Vergrößern">+</button>
+        <button id="zoomFit" title="Alles anzeigen">⤢</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot d-out"></i> Ausgang</span>
+        <span><i class="dot d-in"></i> Eingang</span>
+        <span>Entf = löschen · Linie anklicken = trennen · Leertaste+Ziehen / Hintergrund ziehen = verschieben</span>
+      </div>
+      <div class="suggest" id="suggest"></div>
+      <div class="canvas" id="canvas">
+        <svg class="edges" id="edges"><defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs><g id="edgeG"></g><path id="dragEdge" class="edge drag" d=""/></svg>
+        <div class="nodes" id="nodes"></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="tabs">
+        <button class="tab active" data-tab="props">Eigenschaften</button>
+        <button class="tab" data-tab="code">Code</button>
+        <button class="tab" data-tab="check">Prüfung <span class="badge" id="issueCount">0</span></button>
+      </div>
+      <div class="tabpane active" id="tab-props"></div>
+      <div class="tabpane" id="tab-code">
+        <div class="fmt" id="fmtBar"></div>
+        <div class="codebar">
+          <button id="btnCopy">Kopieren</button>
+          <button id="btnDownload">Herunterladen</button>
+          <span class="extra" id="extraDownloads"></span>
+        </div>
+        <pre class="code" id="codeOut"></pre>
+        <div class="explain-pane hidden" id="explainOut"></div>
+      </div>
+      <div class="tabpane" id="tab-check"><ul class="issues" id="issueList"></ul></div>
+    </aside>
+  </main>
+
+  <!-- ===================== INITIATIVE-MODUS ===================== -->
+  <main id="initiativeView" class="view hidden">
+    <section class="ini-left">
+      <div class="card">
+        <h3>Initiative</h3>
+        <div id="iniForm"></div>
+      </div>
+      <div class="card">
+        <h3>Bibliothek <small>(deine gebauten Policies)</small></h3>
+        <p class="hint">Im Modus „Policy Definition“ mit <b>+ In Bibliothek</b> hinzufügen. Der Pfeil-Button übernimmt sie in die Initiative. Built-in-Policies findest du im <b>Katalog</b>.</p>
+        <ul class="lib" id="libList"></ul>
+      </div>
+      <div class="card">
+        <h3>Built-in Policy hinzufügen</h3>
+        <div id="builtinForm"></div>
+      </div>
+    </section>
+    <section class="ini-mid">
+      <div class="card grow">
+        <h3>Enthaltene Policies</h3>
+        <div class="ini-flow" id="iniMembers"></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="tabs">
+        <button class="tab active" data-itab="code">Code</button>
+        <button class="tab" data-itab="check">Prüfung <span class="badge" id="iniIssueCount">0</span></button>
+      </div>
+      <div class="tabpane active" id="itab-code">
+        <div class="fmt" id="iniFmtBar"></div>
+        <div class="codebar">
+          <button id="iniCopy">Kopieren</button>
+          <button id="iniDownload">Herunterladen</button>
+          <span class="extra" id="iniExtra"></span>
+        </div>
+        <pre class="code" id="iniCodeOut"></pre>
+      </div>
+      <div class="tabpane" id="itab-check"><ul class="issues" id="iniIssueList"></ul></div>
+    </aside>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" title="Schließen">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/i18n-en.js?v=5"></script>
+  <script src="js/i18n.js?v=5"></script>
+  <script src="js/icons.js?v=5"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/topics.js?v=5"></script>
+  <script src="js/explain.js?v=5"></script>
+  <script src="js/generator.js?v=5"></script>
+  <script src="js/templates.js?v=5"></script>
+  <script src="js/patterns.js?v=5"></script>
+  <script src="js/wizard.js?v=5"></script>
+  <script src="js/suggest.js?v=5"></script>
+  <script src="js/importer.js?v=5"></script>
+  <script src="js/catalog.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
