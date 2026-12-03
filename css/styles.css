@@ -403,10 +403,24 @@ button.primary:hover { filter: brightness(1.06); }
 .topbar .actions { margin-left: auto; }
 
 /* Über-Dialog */
-#btnAbout { margin-left: 8px; flex: none; }
-.actions.hidden + #btnAbout { margin-left: auto; }
+#btnAbout { margin-left: 4px; flex: none; }
 .about { max-width: 460px; line-height: 1.55; }
 .about p { margin: 0 0 10px; }
 .about a { color: var(--accent, #2563eb); }
 .about-meta { color: var(--muted); font-size: 13px; }
 .about-note { color: var(--muted); font-size: 12px; margin-top: 14px !important; }
+
+/* Kopfzeile: Version/Copyright unter dem Titel, Autor-Knopf mit Bild → LinkedIn */
+.brand-t { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-t small { font-size: 11px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.author { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 4px; margin-left: 10px; flex: none;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); text-decoration: none; }
+.actions.hidden + .author { margin-left: auto; }
+.author:hover { border-color: #0a66c2; }
+.author img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
+.author-t { display: flex; flex-direction: column; line-height: 1.1; }
+.author-t b { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.author-t small { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.author-li { color: #0a66c2; flex: none; }
+@media (prefers-color-scheme: dark) { .author-li { color: #4a9ae0; } }
+@media (max-width: 1400px) { .author-t { display: none; } .author { padding: 0 8px 0 4px; } }

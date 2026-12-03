@@ -947,6 +947,7 @@
   $('#modal').addEventListener('pointerdown', ev => { if (ev.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModal(); });
   $('#btnWizard').onclick = () => PB_WIZ.open();
+  $('#brandMeta').textContent = 'v' + PB_VERSION + ' · © 2026 Kim Weiland';
   $('#btnAbout').onclick = () => {
     const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
     openModal('Über Azure Policy Builder', el('div', { class: 'about' },

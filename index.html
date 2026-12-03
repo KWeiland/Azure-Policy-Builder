@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Azure Policy Builder</title>
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.7 9 10 5.2-.3 9-5 9-10V6l-9-4Zm0 2.2 7 3.1V12c0 3.9-2.9 7.6-7 8-4.1-.4-7-4.1-7-8V7.3l7-3.1Zm-1 4.3v6.9l-2.3-2.3-1.4 1.4L12 19.2l4.7-4.7-1.4-1.4L13 15.4V8.5h-2Z"/></svg>
-      <span>Azure Policy Builder</span>
+      <div class="brand-t"><span>Azure Policy Builder</span><small id="brandMeta" data-noi18n>v1.1.0 · © 2026 Kim Weiland</small></div>
     </div>
     <nav class="modes" role="tablist">
       <button class="mode" data-mode="catalog" role="tab" data-icon="search">Katalog</button>
@@ -36,6 +36,11 @@
         <button id="btnToLib" data-icon="library" title="Aktuelle Policy für Initiativen merken">In Bibliothek</button>
       </div>
     </div>
+    <a id="authorLink" class="author" href="https://www.linkedin.com/in/kim-weiland" target="_blank" rel="noopener" title="Kim Weiland auf LinkedIn – Fragen, Feedback, Ideen">
+      <img src="img/kim-weiland.jpg" alt="" width="28" height="28">
+      <span class="author-t"><b data-noi18n>Kim Weiland</b><small>Kontakt via LinkedIn</small></span>
+      <svg class="author-li" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+    </a>
     <button id="btnAbout" class="ghost icon-only" data-icon="info" title="Über diese App"></button>
     <div class="lang" id="langSwitch" role="group" aria-label="Sprache" data-noi18n>
       <button data-l="de" title="Deutsch">DE</button><button data-l="en" title="English">EN</button>
@@ -170,19 +175,19 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="js/i18n-en.js?v=6"></script>
-  <script src="js/i18n.js?v=6"></script>
-  <script src="js/icons.js?v=6"></script>
-  <script src="js/data.js?v=6"></script>
-  <script src="js/topics.js?v=6"></script>
-  <script src="js/explain.js?v=6"></script>
-  <script src="js/generator.js?v=6"></script>
-  <script src="js/templates.js?v=6"></script>
-  <script src="js/patterns.js?v=6"></script>
-  <script src="js/wizard.js?v=6"></script>
-  <script src="js/suggest.js?v=6"></script>
-  <script src="js/importer.js?v=6"></script>
-  <script src="js/catalog.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/i18n-en.js?v=7"></script>
+  <script src="js/i18n.js?v=7"></script>
+  <script src="js/icons.js?v=7"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/topics.js?v=7"></script>
+  <script src="js/explain.js?v=7"></script>
+  <script src="js/generator.js?v=7"></script>
+  <script src="js/templates.js?v=7"></script>
+  <script src="js/patterns.js?v=7"></script>
+  <script src="js/wizard.js?v=7"></script>
+  <script src="js/suggest.js?v=7"></script>
+  <script src="js/importer.js?v=7"></script>
+  <script src="js/catalog.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

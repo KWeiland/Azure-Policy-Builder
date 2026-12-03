@@ -411,7 +411,7 @@ window.PB_I18N_EN = {
   'Contributor': 'Contributor', 'Tag Contributor': 'Tag Contributor',
 
   // ---------- Über ----------
-  'Über diese App': 'About this app', 'Über Azure Policy Builder': 'About Azure Policy Builder',
+  'Über diese App': 'About this app', 'Kontakt via LinkedIn': 'Contact on LinkedIn', 'Kim Weiland auf LinkedIn – Fragen, Feedback, Ideen': 'Kim Weiland on LinkedIn – questions, feedback, ideas', 'Über Azure Policy Builder': 'About Azure Policy Builder',
   'Policy Definitions und Initiativen per Klick bauen – mit Katalog der Microsoft-Built-ins.': 'Build policy definitions and initiatives with a few clicks – including a catalog of Microsoft built-ins.',
   'MIT-Lizenz': 'MIT license', 'Fragen, Feedback oder Ideen? Schreib mir gern auf': 'Questions, feedback or ideas? Feel free to reach out on',
   'Quellcode und Fehlermeldungen': 'Source code and issue reports',
