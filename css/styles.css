@@ -424,3 +424,5 @@ button.primary:hover { filter: brightness(1.06); }
 .author-li { color: #0a66c2; flex: none; }
 @media (prefers-color-scheme: dark) { .author-li { color: #4a9ae0; } }
 @media (max-width: 1400px) { .author-t { display: none; } .author { padding: 0 8px 0 4px; } }
+/* Im Modus „Policy bauen“ braucht die Aktionsleiste den Platz: Autor-Knopf dann kompakt */
+@media (max-width: 1850px) { .actions:not(.hidden) ~ .author .author-t { display: none; } .actions:not(.hidden) ~ .author { padding: 0 8px 0 4px; } }
